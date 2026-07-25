@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudentOS — Login</title>
+<link rel="stylesheet" href="student-os-theme.css">
+<style>
+body{margin:0;background:linear-gradient(160deg,#0D0E11 0%,#16181D 60%,#1F222B 100%);display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:system-ui,sans-serif;padding:24px;}
+.mvp{max-width:390px;width:100%;}
+.glass-card{background:var(--bg-surface-glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border-subtle);border-radius:var(--radius-2xl);box-shadow:var(--shadow-glass);padding:32px;}
+h1{font-size:var(--text-4xl);font-weight:700;letter-spacing:-0.03em;background:linear-gradient(135deg,#5E6AD2,#8B5CF6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:0 0 8px;}
+</style>
+</head>
+<body>
+<div class="mvp">
+<header style="text-align:center;margin-bottom:32px;">
+<h1>StudentOS</h1>
+<p style="color:var(--text-secondary);font-size:var(--text-base);">Sign in to continue</p>
+</header>
+<form onsubmit="event.preventDefault();" class="glass-card">
+<div class="sos-form-group">
+<label class="sos-label" for="email">Email</label>
+<input class="sos-input" id="email" type="email" placeholder="you@university.edu">
+</div>
+<div class="sos-form-group">
+<label class="sos-label" for="password">Password</label>
+<input class="sos-input" id="password" type="password" placeholder="Enter password">
+</div>
+<button class="sos-btn sos-btn--primary" style="width:100%;">Sign In</button>
+<a href="#" style="display:block;text-align:center;margin-top:12px;color:var(--text-secondary);text-decoration:none;">Forgot Password?</a>
+<div style="display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--text-tertiary);"><span style="flex:1;height:1px;background:var(--border-default);"></span>or<span style="flex:1;height:1px;background:var(--border-default);"></span></div>
+<button class="sos-btn sos-btn--ghost" style="width:100%;">Continue with Google</button>
+<p style="text-align:center;margin-top:20px;color:var(--text-secondary);">Don't have an account? <a href="#" style="color:var(--primary);text-decoration:none;font-weight:600;">Create Account</a></p>
+</form>
+</div>
+</body>
+</html>

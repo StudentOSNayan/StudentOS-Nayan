@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudentOS — Tasks</title>
+<link rel="stylesheet" href="student-os-theme.css">
+<style>
+body{margin:0;background:linear-gradient(160deg,#0D0E11,#16181D);font-family:system-ui,sans-serif;display:flex;justify-content:center;padding:24px;min-height:100vh;}
+.mvp{max-width:390px;width:100%;}
+.glass-card{background:var(--bg-surface-glass);backdrop-filter:blur(20px);border:1px solid var(--border-subtle);border-radius:var(--radius-2xl);box-shadow:var(--shadow-glass);padding:24px;margin-bottom:16px;}
+</style>
+</head>
+<body>
+<div class="mvp">
+<header style="margin-bottom:24px;">
+<h1 style="font-size:var(--text-4xl);font-weight:700;background:linear-gradient(135deg,#5E6AD2,#8B5CF6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Tasks</h1>
+</header>
+<input class="sos-input" placeholder="Search tasks..." style="width:100%;margin-bottom:16px;">
+<section class="glass-card">
+<div style="display:flex;gap:8px;margin-bottom:16px;">
+<span class="sos-badge sos-badge--p1">Today</span>
+<span class="sos-badge sos-badge--p2">Upcoming</span>
+<span class="sos-badge sos-badge--p3">Inbox</span>
+</div>
+<div class="sos-task-item">Review Calculus Notes</div>
+<div class="sos-task-item sos-task-item--completed">Submit Assignment</div>
+</section>
+<button class="sos-btn sos-btn--primary" style="position:fixed;bottom:80px;right:24px;border-radius:var(--radius-full);">+</button>
+<nav class="sos-bottom-nav" style="position:fixed;bottom:0;left:0;width:100%;max-width:390px;">
+<a href="#" class="sos-nav-item">Today</a>
+<a href="#" class="sos-nav-item">Tasks</a>
+<a href="studentos-profile.html" class="sos-nav-item">Profile</a>
+</nav>
+</div>
+</body>
+</html>

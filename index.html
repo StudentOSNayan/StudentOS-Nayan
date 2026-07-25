@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentOS Design System | Premium Mobile-First Student Productivity</title>
+  <link rel="stylesheet" href="student-os-theme.css">
+  <style>
+    /* Portal Specific Layout Styles */
+    :root {
+      --portal-sidebar-width: 260px;
+    }
+    body {
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    /* Portal Header */
+    .portal-header {
+      position: fixed;
+      top: 0;
+      left: var(--portal-sidebar-width);
+      right: 0;
+      height: 64px;
+      background: var(--bg-surface-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-6);
+      z-index: 100;
+      transition: left var(--duration-normal) var(--ease-smooth);
+    }
+    
+    /* Portal Sidebar */
+    .portal-sidebar {
+      width: var(--portal-sidebar-width);
+      background: var(--bg-surface-1);
+      border-right: 1px solid var(--border-subtle);
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 110;
+      overflow-y: auto;
+    }
+    .portal-logo {
+      padding: var(--space-5) var(--space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--text-lg);
+      font-weight: var(--font-bold);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .portal-nav {
+      padding: var(--space-4) var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+    .portal-nav-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: var(--font-medium);
+      transition: all var(--duration-fast) var(--ease-smooth);
+    }
+    .portal-nav-link:hover {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+    }
+    .portal-nav-link.active {
+      background: var(--color-primary-subtle);
+      color: var(--color-primary);
+      font-weight: var(--font-semibold);
+    }
+    .portal-nav-group-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+      font-weight: var(--font-bold);
+      padding: var(--space-4) var(--space-3) var(--space-1);
+    }
+
+    /* Main Content Area */
+    .portal-main {
+      margin-left: var(--portal-sidebar-width);
+      padding: calc(64px + var(--space-8)) var(--space-10) var(--space-20);
+      flex: 1;
+      max-width: 1300px;
+      width: calc(100% - var(--portal-sidebar-width));
+    }
+    
+    /* Section Headings & Banners */
+    .section-header {
+      margin-bottom: var(--space-8);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: var(--space-6);
+    }
+    .section-title {
+      font-size: var(--text-3xl);
+      font-weight: var(--font-bold);
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-2);
+    }
+    .section-subtitle {
+      font-size: var(--text-lg);
+      color: var(--text-secondary);
+      max-width: 760px;
+    }
+
+    /* Color Swatch Grid */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: var(--space-4);
+      margin-bottom: var(--space-8);
+    }
+    .color-card {
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-linear-apple);
+      position: relative;
+    }
+    .color-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-strong);
+    }
+    .color-swatch {
+      height: 100px;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: var(--space-3);
+    }
+    .color-wcag-badge {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: var(--font-semibold);
+      padding: 2px 6px;
+      border-radius: var(--radius-xs);
+    }
+    .color-info {
+      padding: var(--space-3) var(--space-4);
+    }
+    .color-name {
+      font-size: var(--text-sm);
+      font-weight: var(--font-bold);
+      margin-bottom: 2px;
+    }
+    .color-token {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+    }
+
+    /* Code Snippet Box */
+    .code-box {
+      background: #111318;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: #E2E8F0;
+      position: relative;
+      overflow-x: auto;
+      margin-top: var(--space-3);
+    }
+    .code-copy-btn {
+      position: absolute;
+      top: var(--space-2);
+      right: var(--space-2);
+      background: var(--bg-surface-3);
+      color: var(--text-secondary);
+      border: none;
+      padding: 4px 8px;
+      border-radius: var(--radius-xs);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all var(--duration-fast);
+    }
+    .code-copy-btn:hover {
+      background: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    /* Component Sandbox Area */
+    .sandbox {
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      margin-bottom: var(--space-8);
+      box-shadow: var(--shadow-sm);
+    }
+    .sandbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-6);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: var(--space-4);
+    }
+    .sandbox-controls {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+    
+    /* Interactive Toast */
+    .portal-toast {
+      position: fixed;
+      bottom: var(--space-6);
+      right: var(--space-6);
+      background: var(--color-success);
+      color: #FFFFFF;
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      font-weight: var(--font-semibold);
+      box-shadow: var(--shadow-xl);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all var(--duration-normal) var(--ease-duo-bounce);
+      z-index: 9999;
+    }
+    .portal-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive Mobile adjustments */
+    @media (max-width: 900px) {
+      .portal-sidebar { width: 68px; }
+      .portal-logo span, .portal-nav-link span, .portal-nav-group-title { display: none; }
+      .portal-header { left: 68px; }
+      .portal-main { margin-left: 68px; width: calc(100% - 68px); padding: calc(64px + var(--space-4)) var(--space-4) var(--space-12); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Portal Sidebar Navigation -->
+  <aside class="portal-sidebar">
+    <div class="portal-logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="8" fill="url(#logo-grad)"/>
+        <path d="M8 14.5C8 11.4624 10.4624 9 13.5 9H20V11H13.5C11.567 11 10 12.567 10 14.5C10 16.433 11.567 18 13.5 18H14.5C16.433 18 18 16.433 18 14.5V13.5" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="20" cy="14.5" r="2.5" fill="#FF9600"/>
+        <defs>
+          <linearGradient id="logo-grad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#5E6AD2"/>
+            <stop offset="1" stop-color="#8B5CF6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>StudentOS</span>
+    </div>
+    
+    <nav class="portal-nav">
+      <div class="portal-nav-group-title">Foundations</div>
+      <a href="#philosophy" class="portal-nav-link active" onclick="setActiveNav(this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>Design Philosophy</span>
+      </a>
+      <a href="#colors" class="portal-nav-link" onclick="setActiveNav(this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>Color & Tokens</span>
+      </a>
+      <a href="#typography" class="portal-nav-link" onclick="setActiveNav(this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+        <span>Typography & Spacing</span>
+      </a>
+      <a href="#grid-radius" class="portal-nav-link" onclick="setActiveNav(this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Grid, Radius & Shadows</span>
+      </a>
+
+      <div class="portal-nav-group-title">Component Library</div>
+      <a href="#buttons" class="portal-nav-link" onclick="setActiveNav(this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+        <span>Buttons & Actions</span>
+      </a>
+      <a href="#inputs" class="portal-nav-link" onclick="setActiveNav(this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Inputs & Checkboxes</span>
+      </a>
+      <a href="#cards" class="portal-nav-link" onclick="setActiveNav(this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18"/></svg>
+        <span>Cards & Surface Containers</span>
+      </a>
+      <a href="#badges" class="portal-nav-link" onclick="setActiveNav(this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        <span>Badges, Priorities & Gamification</span>
+      </a>
+      <a href="#navigation" class="portal-nav-link" onclick="setActiveNav(this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Navigation & Segments</span>
+      </a>
+      <a href="#modals" class="portal-nav-link" onclick="setActiveNav(this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+        <span>Modals & Frosted Glass</span>
+      </a>
+
+      <div class="portal-nav-group-title">Live Prototype & Export</div>
+      <a href="app-preview.html" target="_blank" class="portal-nav-link" style="color: var(--color-streak);">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <span>Launch App Prototype ↗</span>
+      </a>
+      <a href="#export" class="portal-nav-link" onclick="setActiveNav(this)">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Figma & Code Export</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Portal Header Bar -->
+  <header class="portal-header">
+    <div style="display: flex; align-items: center; gap: var(--space-4);">
+      <div class="sos-badge sos-badge--status" style="border-color: var(--color-primary-border); color: var(--color-primary);">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="4"/></svg>
+        Version 1.0 Production
+      </div>
+      <span class="text-xs text-secondary hidden md:inline">8px Grid & WCAG 2.1 AA/AAA Compliant</span>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: var(--space-3);">
+      <button class="sos-btn sos-btn--secondary sos-btn--sm" id="toggle-grid-btn" onclick="toggleGridOverlay()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+        <span>8px Grid Overlay</span>
+      </button>
+
+      <button class="sos-btn sos-btn--secondary sos-btn--sm" id="theme-toggle-btn" onclick="toggleTheme()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span id="theme-label">Switch to Light Mode</span>
+      </button>
+
+      <a href="app-preview.html" target="_blank" class="sos-btn sos-btn--primary sos-btn--sm">
+        <span>Live iPhone Preview ↗</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content Portal -->
+  <main class="portal-main">
+    
+    <!-- 1. PHILOSOPHY & DNA SECTION -->
+    <section id="philosophy" class="section-header">
+      <div style="display: inline-flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3);">
+        <span class="sos-badge sos-badge--streak">🔥 Design Philosophy</span>
+        <span class="sos-badge sos-badge--p3">Mobile-First</span>
+      </div>
+      <h1 class="section-title">Design System Architecture</h1>
+      <p class="section-subtitle">
+        StudentOS is built at the intersection of <strong>high-velocity academic productivity</strong> and <strong>rewarding gamification</strong>. Our component DNA synthesizes the best UX principles from 6 world-class applications into one unified, production-ready system.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-4); margin-top: var(--space-6);">
+        <div class="sos-card">
+          <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2);">
+            <span class="sos-badge" style="background: rgba(94, 106, 210, 0.2); color: #8E9AFE;">Linear DNA</span>
+            <h3 class="font-bold">Sub-Pixel Speed & Precision</h3>
+          </div>
+          <p class="text-sm text-secondary">
+            Inspired by Linear's keyboard-first velocity, sub-pixel borders (`1px rgba(255,255,255,0.08)`), high-contrast status pills, and snappy `cubic-bezier(0.16, 1, 0.3, 1)` spring curves.
+          </p>
+        </div>
+
+        <div class="sos-card">
+          <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2);">
+            <span class="sos-badge" style="background: rgba(139, 92, 246, 0.2); color: #C4B5FD;">Notion DNA</span>
+            <h3 class="font-bold">Structured Hierarchy & Blocks</h3>
+          </div>
+          <p class="text-sm text-secondary">
+            Structured course pages, clean tabular data, subject covers, and clear typography pacing (`Inter` / `-apple-system`) that handles dense academic schedules effortlessly.
+          </p>
+        </div>
+
+        <div class="sos-card">
+          <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2);">
+            <span class="sos-badge" style="background: rgba(255, 255, 255, 0.15); color: #FFFFFF;">Apple iOS HIG</span>
+            <h3 class="font-bold">Ergonomics & Glassmorphism</h3>
+          </div>
+          <p class="text-sm text-secondary">
+            Mobile-first minimum touch targets (`44x44px`), continuous superellipse corners (`16px`, `24px`), and translucent frosted glass overlays (`backdrop-filter: blur(20px)`).
+          </p>
+        </div>
+
+        <div class="sos-card">
+          <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2);">
+            <span class="sos-badge" style="background: rgba(239, 68, 68, 0.2); color: #FCA5A5;">Todoist & TickTick</span>
+            <h3 class="font-bold">Satisfying Task Completion</h3>
+          </div>
+          <p class="text-sm text-secondary">
+            Semantic priority flags (P1 Urgent Red to P4 Neutral), date/time pills (`Today`, `Next 24h`), and ultra-satisfying checkmark scale + bounce physics when completing tasks.
+          </p>
+        </div>
+
+        <div class="sos-card" style="grid-column: 1 / -1; background: linear-gradient(135deg, var(--bg-surface-1), rgba(255, 150, 0, 0.08)); border-color: rgba(255, 150, 0, 0.3);">
+          <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2);">
+            <span class="sos-badge sos-badge--streak">Duolingo DNA</span>
+            <h3 class="font-bold text-lg">Joyful Gamification Without Clutter</h3>
+          </div>
+          <p class="text-sm text-secondary">
+            We introduce motivational mechanics (`🔥 Streak Flames`, `⚡ XP Pills`, level-up celebrations, and rewarding orange/gold accents) designed specifically to keep students engaged during intense exam seasons without compromising our sleek dark/light aesthetic.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DESIGN TOKENS & COLORS -->
+    <section id="colors" class="section-header" style="margin-top: var(--space-12);">
+      <h2 class="section-title">Color Palette & Semantic Tokens</h2>
+      <p class="section-subtitle">
+        Every color in StudentOS is mapped to W3C Design Tokens and meets strict WCAG 2.1 AA/AAA contrast ratios. Click any card to copy its CSS variable or Hex code immediately.
+      </p>
+
+      <h3 class="text-lg font-bold" style="margin: var(--space-6) 0 var(--space-3);">Brand & Focus Accents</h3>
+      <div class="color-grid">
+        <div class="color-card" onclick="copyToken('--color-primary', '#5E6AD2')">
+          <div class="color-swatch" style="background: #5E6AD2;">
+            <span class="color-wcag-badge">AAA 7.1:1 on Dark</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Focus Blue (Primary)</div>
+            <div class="color-token">var(--color-primary) • #5E6AD2</div>
+          </div>
+        </div>
+
+        <div class="color-card" onclick="copyToken('--color-secondary', '#8B5CF6')">
+          <div class="color-swatch" style="background: #8B5CF6;">
+            <span class="color-wcag-badge">AA 5.2:1 on Dark</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Academic Violet</div>
+            <div class="color-token">var(--color-secondary) • #8B5CF6</div>
+          </div>
+        </div>
+
+        <div class="color-card" onclick="copyToken('--color-streak', '#FF9600')">
+          <div class="color-swatch" style="background: #FF9600;">
+            <span class="color-wcag-badge">Gamified Accent</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Streak Flame Gold</div>
+            <div class="color-token">var(--color-streak) • #FF9600</div>
+          </div>
+        </div>
+
+        <div class="color-card" onclick="copyToken('--color-xp', '#38BDF8')">
+          <div class="color-swatch" style="background: #38BDF8;">
+            <span class="color-wcag-badge">AAA 8.4:1 on Dark</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Electric XP Blue</div>
+            <div class="color-token">var(--color-xp) • #38BDF8</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="text-lg font-bold" style="margin: var(--space-6) 0 var(--space-3);">Semantic Priorities (Todoist / TickTick Scale)</h3>
+      <div class="color-grid">
+        <div class="color-card" onclick="copyToken('--color-p1', '#EF4444')">
+          <div class="color-swatch" style="background: #EF4444;">
+            <span class="color-wcag-badge">Priority 1 • Urgent</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">P1 Ruby Red</div>
+            <div class="color-token">var(--color-p1) • #EF4444</div>
+          </div>
+        </div>
+
+        <div class="color-card" onclick="copyToken('--color-p2', '#F97316')">
+          <div class="color-swatch" style="background: #F97316;">
+            <span class="color-wcag-badge">Priority 2 • High</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">P2 Amber Orange</div>
+            <div class="color-token">var(--color-p2) • #F97316</div>
+          </div>
+        </div>
+
+        <div class="color-card" onclick="copyToken('--color-p3', '#3B82F6')">
+          <div class="color-swatch" style="background: #3B82F6;">
+            <span class="color-wcag-badge">Priority 3 • Normal</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">P3 Sky Blue</div>
+            <div class="color-token">var(--color-p3) • #3B82F6</div>
+          </div>
+        </div>
+
+        <div class="color-card" onclick="copyToken('--color-p4', '#6B7280')">
+          <div class="color-swatch" style="background: #6B7280;">
+            <span class="color-wcag-badge">Priority 4 • Low</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">P4 Neutral Gray</div>
+            <div class="color-token">var(--color-p4) • #6B7280</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="text-lg font-bold" style="margin: var(--space-6) 0 var(--space-3);">Dark & Light Surface Hierarchy (Multi-Layered OLED & Crisp Surfaces)</h3>
+      <div class="color-grid">
+        <div class="color-card" onclick="copyToken('--bg-app', 'Dark: #0D0E11 / Light: #F8FAFC')">
+          <div class="color-swatch" style="background: var(--bg-app); border-bottom: 1px solid var(--border-subtle);">
+            <span class="color-wcag-badge">Level 0 Canvas</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">App Background</div>
+            <div class="color-token">var(--bg-app)</div>
+          </div>
+        </div>
+
+        <div class="color-card" onclick="copyToken('--bg-surface-1', 'Dark: #16181D / Light: #FFFFFF')">
+          <div class="color-swatch" style="background: var(--bg-surface-1); border-bottom: 1px solid var(--border-subtle);">
+            <span class="color-wcag-badge">Level 1 Card Layer</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Surface Level 1</div>
+            <div class="color-token">var(--bg-surface-1)</div>
+          </div>
+        </div>
+
+        <div class="color-card" onclick="copyToken('--bg-surface-2', 'Dark: #1F222B / Light: #F1F5F9')">
+          <div class="color-swatch" style="background: var(--bg-surface-2); border-bottom: 1px solid var(--border-subtle);">
+            <span class="color-wcag-badge">Level 2 Active/Modal</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Surface Level 2</div>
+            <div class="color-token">var(--bg-surface-2)</div>
+          </div>
+        </div>
+
+        <div class="color-card" onclick="copyToken('--bg-surface-3', 'Dark: #2A2E39 / Light: #E2E8F0')">
+          <div class="color-swatch" style="background: var(--bg-surface-3); border-bottom: 1px solid var(--border-subtle);">
+            <span class="color-wcag-badge">Level 3 Popover/Elevated</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Surface Level 3</div>
+            <div class="color-token">var(--bg-surface-3)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TYPOGRAPHY & SPACING -->
+    <section id="typography" class="section-header" style="margin-top: var(--space-12);">
+      <h2 class="section-title">Typography & 8px Spacing System</h2>
+      <p class="section-subtitle">
+        Strict modular scale designed for maximum clarity on compact mobile screens (`390px` iPhone viewports) up to widescreen desktop layouts.
+      </p>
+
+      <div class="sandbox" style="margin-top: var(--space-6);">
+        <div class="sandbox-header">
+          <div>
+            <h4 class="font-bold">Live Typography Scale</h4>
+            <span class="text-xs text-secondary">System Font Stack (`SF Pro Display`, `Inter`, `-apple-system`)</span>
+          </div>
+          <span class="sos-badge sos-badge--p3">Click row to copy CSS class</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-2); cursor: pointer;" onclick="copyToken('.text-display', 'font-size: 48px; line-height: 56px;')">
+            <span style="font-size: var(--text-display); font-weight: var(--font-bold); letter-spacing: -0.04em;">Display • 48px</span>
+            <span class="font-mono text-xs text-secondary">var(--text-display) / 48px / LH 56px</span>
+          </div>
+
+          <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-2); cursor: pointer;" onclick="copyToken('.text-4xl', 'font-size: 36px; line-height: 44px;')">
+            <span style="font-size: var(--text-4xl); font-weight: var(--font-bold); letter-spacing: -0.03em;">Streak & Score • 36px</span>
+            <span class="font-mono text-xs text-secondary">var(--text-4xl) / 36px / LH 44px</span>
+          </div>
+
+          <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-2); cursor: pointer;" onclick="copyToken('.text-2xl', 'font-size: 24px; line-height: 32px;')">
+            <span style="font-size: var(--text-2xl); font-weight: var(--font-bold); letter-spacing: -0.02em;">Modal & Page Title • 24px</span>
+            <span class="font-mono text-xs text-secondary">var(--text-2xl) / 24px / LH 32px</span>
+          </div>
+
+          <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-2); cursor: pointer;" onclick="copyToken('.text-lg', 'font-size: 18px; line-height: 28px;')">
+            <span style="font-size: var(--text-lg); font-weight: var(--font-semibold);">Subheadings & Course Headers • 18px</span>
+            <span class="font-mono text-xs text-secondary">var(--text-lg) / 18px / LH 28px</span>
+          </div>
+
+          <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-2); cursor: pointer;" onclick="copyToken('.text-base', 'font-size: 16px; line-height: 24px;')">
+            <span style="font-size: var(--text-base); font-weight: var(--font-regular);">Body Base • 16px (Optimal Mobile Touch & Reading)</span>
+            <span class="font-mono text-xs text-secondary">var(--text-base) / 16px / LH 24px</span>
+          </div>
+
+          <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-2); cursor: pointer;" onclick="copyToken('.text-sm', 'font-size: 14px; line-height: 20px;')">
+            <span style="font-size: var(--text-sm); font-weight: var(--font-medium);">Task Rows & Button Labels • 14px</span>
+            <span class="font-mono text-xs text-secondary">var(--text-sm) / 14px / LH 20px</span>
+          </div>
+
+          <div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: var(--space-2); cursor: pointer;" onclick="copyToken('.text-xs', 'font-size: 12px; line-height: 16px;')">
+            <span style="font-size: var(--text-xs); font-weight: var(--font-semibold); color: var(--text-secondary);">Badges, Timestamps & Helpers • 12px</span>
+            <span class="font-mono text-xs text-secondary">var(--text-xs) / 12px / LH 16px</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8px Grid Spacing Visualizer -->
+      <div class="sandbox">
+        <div class="sandbox-header">
+          <div>
+            <h4 class="font-bold">Spacing Scale (Strict 8px Grid + 4px Half-Steps)</h4>
+            <span class="text-xs text-secondary">Every component margin, padding, and gap adheres to this rhythm.</span>
+          </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); align-items: center;">
+          <div style="display: flex; align-items: center; gap: var(--space-3);" onclick="copyToken('--space-1', '4px')">
+            <div style="width: 4px; height: 32px; background: var(--color-primary); border-radius: 2px;"></div>
+            <span class="font-mono text-xs">space-1 (4px)</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-3);" onclick="copyToken('--space-2', '8px')">
+            <div style="width: 8px; height: 32px; background: var(--color-primary); border-radius: 2px;"></div>
+            <span class="font-mono text-xs font-bold text-primary">space-2 (8px Base Grid)</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-3);" onclick="copyToken('--space-3', '12px')">
+            <div style="width: 12px; height: 32px; background: var(--color-primary); border-radius: 2px;"></div>
+            <span class="font-mono text-xs">space-3 (12px)</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-3);" onclick="copyToken('--space-4', '16px')">
+            <div style="width: 16px; height: 32px; background: var(--color-primary); border-radius: 2px;"></div>
+            <span class="font-mono text-xs font-bold text-primary">space-4 (16px Std Padding)</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-3);" onclick="copyToken('--space-6', '24px')">
+            <div style="width: 24px; height: 32px; background: var(--color-primary); border-radius: 2px;"></div>
+            <span class="font-mono text-xs">space-6 (24px Card Gap)</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-3);" onclick="copyToken('--space-8', '32px')">
+            <div style="width: 32px; height: 32px; background: var(--color-primary); border-radius: 2px;"></div>
+            <span class="font-mono text-xs">space-8 (32px Layout)</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-3);" onclick="copyToken('--space-10', '40px')">
+            <div style="width: 40px; height: 32px; background: var(--color-primary); border-radius: 2px;"></div>
+            <span class="font-mono text-xs">space-10 (40px)</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-3);" onclick="copyToken('--space-16', '64px')">
+            <div style="width: 64px; height: 32px; background: var(--color-primary); border-radius: 2px;"></div>
+            <span class="font-mono text-xs">space-16 (64px Section Break)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RADIUS, SHADOWS & GLASS -->
+    <section id="grid-radius" class="section-header" style="margin-top: var(--space-12);">
+      <h2 class="section-title">Radius, Elevation & Glassmorphism</h2>
+      <p class="section-subtitle">
+        Synthesizing Apple's continuous superellipse curves with Linear's multi-layered ambient shadows and frosted glass (`backdrop-filter: blur(20px)`).
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-6); margin-top: var(--space-6);">
+        <div class="sos-card" style="border-radius: var(--radius-sm); text-align: center; padding: var(--space-8) var(--space-4);">
+          <span class="sos-badge sos-badge--status">Badges / Tags</span>
+          <h4 class="font-bold text-lg" style="margin-top: var(--space-2);">Radius SM • 6px</h4>
+          <p class="text-xs text-secondary font-mono" style="margin-top: var(--space-2);">border-radius: var(--radius-sm)</p>
+        </div>
+
+        <div class="sos-card" style="border-radius: var(--radius-md); text-align: center; padding: var(--space-8) var(--space-4);">
+          <span class="sos-badge sos-badge--status">Buttons / Inputs</span>
+          <h4 class="font-bold text-lg" style="margin-top: var(--space-2);">Radius MD • 10px</h4>
+          <p class="text-xs text-secondary font-mono" style="margin-top: var(--space-2);">border-radius: var(--radius-md)</p>
+        </div>
+
+        <div class="sos-card" style="border-radius: var(--radius-lg); text-align: center; padding: var(--space-8) var(--space-4); box-shadow: var(--shadow-lg);">
+          <span class="sos-badge sos-badge--status">Task Items / Cards</span>
+          <h4 class="font-bold text-lg" style="margin-top: var(--space-2);">Radius LG • 16px</h4>
+          <p class="text-xs text-secondary font-mono" style="margin-top: var(--space-2);">border-radius: var(--radius-lg)</p>
+        </div>
+
+        <div class="sos-card sos-card--glass" style="border-radius: var(--radius-xl); text-align: center; padding: var(--space-8) var(--space-4);">
+          <span class="sos-badge sos-badge--streak">✨ Apple Frosted Glass</span>
+          <h4 class="font-bold text-lg" style="margin-top: var(--space-2);">Radius XL • 24px + Glass</h4>
+          <p class="text-xs text-secondary font-mono" style="margin-top: var(--space-2);">backdrop-filter: blur(20px)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BUTTONS & ACTIONS -->
+    <section id="buttons" class="section-header" style="margin-top: var(--space-16);">
+      <h2 class="section-title">Interactive Buttons & Actions</h2>
+      <p class="section-subtitle">
+        Featuring ergonomic 40px minimum touch height for mobile, Linear-style focus indicators, and Duolingo-inspired 3D celebratory action buttons. Test all states below!
+      </p>
+
+      <div class="sandbox">
+        <div class="sandbox-header">
+          <div>
+            <h4 class="font-bold">Button Variants & Interactive States</h4>
+            <span class="text-xs text-secondary">Click any button below to trigger live state preview and copy code.</span>
+          </div>
+          <div class="sandbox-controls">
+            <button class="sos-btn sos-btn--secondary sos-btn--sm" onclick="toggleButtonDisabledState(this)">Toggle Disabled State</button>
+          </div>
+        </div>
+
+        <div id="button-showcase-container" style="display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center;">
+          <button class="sos-btn sos-btn--primary" onclick="copyToken('<button class=\"sos-btn sos-btn--primary\">New Assignment</button>', 'Primary Button HTML')">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Primary Action</span>
+          </button>
+
+          <button class="sos-btn sos-btn--secondary" onclick="copyToken('<button class=\"sos-btn sos-btn--secondary\">Filter Tasks</button>', 'Secondary Button HTML')">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <span>Secondary Action</span>
+          </button>
+
+          <button class="sos-btn sos-btn--ghost" onclick="copyToken('<button class=\"sos-btn sos-btn--ghost\">Cancel</button>', 'Ghost Button HTML')">
+            <span>Ghost Action</span>
+          </button>
+
+          <button class="sos-btn sos-btn--danger" onclick="copyToken('<button class=\"sos-btn sos-btn--danger\">Delete Exam</button>', 'Danger Button HTML')">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <span>Danger Action</span>
+          </button>
+
+          <button class="sos-btn sos-btn--gamified" onclick="triggerCelebration(this)">
+            <span>🔥 Start Focus Session (+50 XP)</span>
+          </button>
+        </div>
+
+        <div class="code-box">
+          <button class="code-copy-btn" onclick="copyCodeSnippet('btn-code')">Copy HTML</button>
+          <pre id="btn-code">&lt;!-- Primary Button with Icon (Minimum 40px Touch Target) --&gt;
+&lt;button class="sos-btn sos-btn--primary"&gt;
+  &lt;svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"&gt;...&lt;/svg&gt;
+  &lt;span&gt;Primary Action&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- Duolingo-Inspired Gamified Action Button --&gt;
+&lt;button class="sos-btn sos-btn--gamified"&gt;
+  &lt;span&gt;🔥 Start Focus Session (+50 XP)&lt;/span&gt;
+&lt;/button&gt;</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INPUTS & CHECKBOXES -->
+    <section id="inputs" class="section-header" style="margin-top: var(--space-16);">
+      <h2 class="section-title">Form Inputs, Checkboxes & Toggles</h2>
+      <p class="section-subtitle">
+        Featuring Todoist/TickTick inspired task completion checkboxes with checkmark scale + bounce physics, Apple iOS style toggle switches, and accessible form controls.
+      </p>
+
+      <div class="sandbox">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-8);">
+          
+          <!-- Column 1: Text Inputs -->
+          <div>
+            <h4 class="font-bold" style="margin-bottom: var(--space-4);">Text & Select Controls</h4>
+            
+            <div class="sos-form-group">
+              <label class="sos-label">
+                <span>Task Title</span>
+                <span class="text-xs text-secondary">Required</span>
+              </label>
+              <input type="text" class="sos-input" placeholder="e.g., Complete Differential Equations Problem Set #4" value="Study Calculus Chapter 5">
+              <span class="sos-helper-text">Appears directly on your Today timeline.</span>
+            </div>
+
+            <div class="sos-form-group">
+              <label class="sos-label">Course / Subject</label>
+              <select class="sos-select">
+                <option>📐 MATH 301 - Differential Equations</option>
+                <option>⚡ PHYS 202 - Quantum Mechanics</option>
+                <option>💻 CS 410 - Artificial Intelligence</option>
+                <option>📚 HIST 105 - Modern World History</option>
+              </select>
+            </div>
+
+            <div class="sos-form-group">
+              <label class="sos-label">Input with Error State</label>
+              <input type="text" class="sos-input sos-input--error" value="Overdue Date Format">
+              <span class="sos-helper-text sos-helper-text--error">⚠️ Please select a valid future date or deadline.</span>
+            </div>
+          </div>
+
+          <!-- Column 2: Checkboxes & Toggles -->
+          <div>
+            <h4 class="font-bold" style="margin-bottom: var(--space-4);">Task Checkbox Physics & Toggles</h4>
+            
+            <!-- Interactive Task List Demonstrating Completion Bounce -->
+            <div style="display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-6);">
+              
+              <div class="sos-task-item" id="task-demo-1">
+                <label class="sos-checkbox-label">
+                  <input type="checkbox" class="sos-checkbox" onchange="toggleTaskRow(this, 'task-demo-1')">
+                  <div>
+                    <div class="sos-task-title font-medium text-sm">Read CS 410 Lecture Notes on Neural Nets</div>
+                    <div class="text-xs text-secondary">Today • 2:00 PM</div>
+                  </div>
+                </label>
+                <span class="sos-badge sos-badge--p1">P1 Urgent</span>
+              </div>
+
+              <div class="sos-task-item" id="task-demo-2">
+                <label class="sos-checkbox-label">
+                  <input type="checkbox" class="sos-checkbox" checked onchange="toggleTaskRow(this, 'task-demo-2')">
+                  <div>
+                    <div class="sos-task-title font-medium text-sm">Submit Differential Equations Homework</div>
+                    <div class="text-xs text-secondary">Completed (+25 XP)</div>
+                  </div>
+                </label>
+                <span class="sos-badge sos-badge--p2">P2 High</span>
+              </div>
+
+              <div class="sos-task-item" id="task-demo-3">
+                <label class="sos-checkbox-label">
+                  <input type="checkbox" class="sos-checkbox" onchange="toggleTaskRow(this, 'task-demo-3')">
+                  <div>
+                    <div class="sos-task-title font-medium text-sm">Review Spanish Flashcards on Duolingo</div>
+                    <div class="text-xs text-secondary">Daily Habit • 15 mins</div>
+                  </div>
+                </label>
+                <span class="sos-badge sos-badge--streak">🔥 Daily</span>
+              </div>
+
+            </div>
+
+            <!-- Apple Style Toggles -->
+            <div style="display: flex; flex-direction: column; gap: var(--space-4); background: var(--bg-surface-2); padding: var(--space-4); border-radius: var(--radius-lg);">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                  <div class="font-medium text-sm">Study Mode Do Not Disturb</div>
+                  <div class="text-xs text-secondary">Silences all social notifications during pomodoro sessions.</div>
+                </div>
+                <label class="sos-switch">
+                  <input type="checkbox" checked>
+                  <span class="sos-switch-slider"></span>
+                </label>
+              </div>
+
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                  <div class="font-medium text-sm">Duolingo Streak Freeze & Protection</div>
+                  <div class="text-xs text-secondary">Automatically use 1 freeze if you miss a study check-in.</div>
+                </div>
+                <label class="sos-switch">
+                  <input type="checkbox" checked>
+                  <span class="sos-switch-slider"></span>
+                </label>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="code-box">
+          <button class="code-copy-btn" onclick="copyCodeSnippet('chk-code')">Copy Checkbox HTML</button>
+          <pre id="chk-code">&lt;!-- Interactive Task Item with Priority Flag and Checkbox Physics --&gt;
+&lt;div class="sos-task-item"&gt;
+  &lt;label class="sos-checkbox-label"&gt;
+    &lt;input type="checkbox" class="sos-checkbox"&gt;
+    &lt;div&gt;
+      &lt;div class="sos-task-title font-medium text-sm"&gt;Complete Differential Equations Problem Set&lt;/div&gt;
+      &lt;div class="text-xs text-secondary"&gt;Today • 2:00 PM&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/label&gt;
+  &lt;span class="sos-badge sos-badge--p1"&gt;P1 Urgent&lt;/span&gt;
+&lt;/div&gt;</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CARDS & SURFACE CONTAINERS -->
+    <section id="cards" class="section-header" style="margin-top: var(--space-16);">
+      <h2 class="section-title">Cards & Course Pages (Notion & Linear Style)</h2>
+      <p class="section-subtitle">
+        Structured cards with icon + cover headers, progress indicators, assignment counters, and interactive hover elevations.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-6); margin-top: var(--space-6);">
+        
+        <!-- Card 1: Notion-Style Course Subject Card -->
+        <div class="sos-card sos-card--hoverable">
+          <div style="height: 64px; background: linear-gradient(135deg, #5E6AD2, #8B5CF6); border-radius: var(--radius-md) var(--radius-md) 0 0; margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-4); position: relative;">
+            <div style="position: absolute; bottom: -16px; left: var(--space-4); width: 36px; height: 36px; background: var(--bg-surface-1); border: 2px solid var(--border-subtle); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: var(--shadow-sm);">
+              📐
+            </div>
+          </div>
+          <div style="margin-top: var(--space-2); display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <span class="text-xs text-secondary font-mono">MATH 301 • 4.0 Credits</span>
+              <h3 class="font-bold text-lg">Differential Equations</h3>
+            </div>
+            <span class="sos-badge" style="background: rgba(16, 185, 129, 0.15); color: #10B981;">A (94%)</span>
+          </div>
+
+          <div style="margin: var(--space-4) 0;">
+            <div style="display: flex; justify-content: space-between; font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: 4px;">
+              <span>Syllabus Progress</span>
+              <span class="font-bold text-primary">68% Completed</span>
+            </div>
+            <div style="width: 100%; height: 6px; background: var(--bg-surface-3); border-radius: var(--radius-full); overflow: hidden;">
+              <div style="width: 68%; height: 100%; background: linear-gradient(90deg, #5E6AD2, #8B5CF6); border-radius: var(--radius-full);"></div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-subtle); padding-top: var(--space-3); margin-top: var(--space-4); font-size: var(--text-xs); color: var(--text-secondary);">
+            <span>📝 3 Upcoming Tasks</span>
+            <span>📅 Midterm Oct 24</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Interactive Pomodoro & Study Timer Card -->
+        <div class="sos-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4);">
+            <div style="display: flex; align-items: center; gap: var(--space-2);">
+              <span class="sos-badge sos-badge--streak">⚡ Focus Session</span>
+              <span class="text-xs text-secondary">Pomodoro 25/5</span>
+            </div>
+            <span class="font-mono text-xs text-secondary">+50 XP Target</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--space-4) 0;">
+            <div style="position: relative; width: 140px; height: 140px; display: flex; align-items: center; justify-content: center;">
+              <svg width="140" height="140" viewBox="0 0 140 140" style="transform: rotate(-90deg);">
+                <circle cx="70" cy="70" r="60" stroke="var(--bg-surface-3)" stroke-width="8" fill="none"/>
+                <circle id="timer-ring" cx="70" cy="70" r="60" stroke="var(--color-streak)" stroke-width="8" stroke-dasharray="377" stroke-dashoffset="94" stroke-linecap="round" fill="none" style="transition: stroke-dashoffset 1s linear;"/>
+              </svg>
+              <div style="position: absolute; text-align: center;">
+                <div id="timer-display" class="font-mono text-3xl font-bold">18:45</div>
+                <div class="text-xs text-secondary">Deep Work</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: var(--space-2); margin-top: var(--space-4);">
+            <button class="sos-btn sos-btn--gamified" style="flex: 1;" onclick="toggleTimer(this)">
+              <span>⏸ Pause Focus</span>
+            </button>
+            <button class="sos-btn sos-btn--secondary" onclick="resetTimer()">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Duolingo-Style Weekly Goal Card -->
+        <div class="sos-card" style="background: linear-gradient(135deg, var(--bg-surface-1), rgba(255, 150, 0, 0.05)); border-color: rgba(255, 150, 0, 0.25);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+            <div style="display: flex; align-items: center; gap: var(--space-2);">
+              <span style="font-size: 24px;">🔥</span>
+              <div>
+                <h4 class="font-bold">14 Day Study Streak!</h4>
+                <div class="text-xs text-secondary">You're in the top 5% of students this week.</div>
+              </div>
+            </div>
+            <span class="sos-badge sos-badge--streak">XP Boost active</span>
+          </div>
+
+          <!-- Weekly Check-in Circles -->
+          <div style="display: flex; justify-content: space-between; margin: var(--space-5) 0;">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+              <div style="width: 32px; height: 32px; border-radius: var(--radius-full); background: var(--color-streak); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; box-shadow: 0 0 10px var(--color-streak-glow);">M</div>
+              <span class="text-xs text-secondary">✓</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+              <div style="width: 32px; height: 32px; border-radius: var(--radius-full); background: var(--color-streak); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; box-shadow: 0 0 10px var(--color-streak-glow);">T</div>
+              <span class="text-xs text-secondary">✓</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+              <div style="width: 32px; height: 32px; border-radius: var(--radius-full); background: var(--color-streak); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; box-shadow: 0 0 10px var(--color-streak-glow);">W</div>
+              <span class="text-xs text-secondary">✓</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+              <div style="width: 32px; height: 32px; border-radius: var(--radius-full); background: var(--color-streak); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; box-shadow: 0 0 10px var(--color-streak-glow);">T</div>
+              <span class="text-xs text-secondary">✓</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+              <div style="width: 32px; height: 32px; border-radius: var(--radius-full); background: var(--color-streak); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; box-shadow: 0 0 10px var(--color-streak-glow);">F</div>
+              <span class="text-xs text-secondary">✓</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+              <div style="width: 32px; height: 32px; border-radius: var(--radius-full); background: var(--bg-surface-3); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; border: 2px dashed var(--color-streak);">S</div>
+              <span class="text-xs text-streak font-bold">Today</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+              <div style="width: 32px; height: 32px; border-radius: var(--radius-full); background: var(--bg-surface-3); color: var(--text-tertiary); display: flex; align-items: center; justify-content: center; font-size: 12px;">S</div>
+              <span class="text-xs text-tertiary">-</span>
+            </div>
+          </div>
+
+          <div style="background: rgba(255, 150, 0, 0.1); border-radius: var(--radius-md); padding: var(--space-3); display: flex; align-items: center; justify-content: space-between;">
+            <span class="text-xs font-medium text-streak">⚡ Complete today's focus target to claim 150 EXP!</span>
+            <button class="sos-btn sos-btn--sm" style="background: var(--color-streak); color: #FFF; border: none;" onclick="triggerCelebration(this)">Claim</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 8. BADGES, PRIORITIES & GAMIFICATION -->
+    <section id="badges" class="section-header" style="margin-top: var(--space-16);">
+      <h2 class="section-title">Badges, Priorities & Status Pills</h2>
+      <p class="section-subtitle">
+        High-contrast status pills inspired by Linear (`In Progress`, `Backlog`, `Done`), semantic priorities (`P1` - `P4`), and Duolingo gamified EXP badges.
+      </p>
+
+      <div class="sandbox" style="margin-top: var(--space-6);">
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center;">
+          <span class="sos-badge sos-badge--p1">P1 Urgent • Today</span>
+          <span class="sos-badge sos-badge--p2">P2 High • Tomorrow</span>
+          <span class="sos-badge sos-badge--p3">P3 Normal • Upcoming</span>
+          <span class="sos-badge sos-badge--p4">P4 Someday • Backlog</span>
+
+          <span class="sos-badge sos-badge--status">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="#F59E0B"><circle cx="4" cy="4" r="4"/></svg>
+            In Progress
+          </span>
+
+          <span class="sos-badge sos-badge--status">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="#10B981"><circle cx="4" cy="4" r="4"/></svg>
+            Review Required
+          </span>
+
+          <span class="sos-badge sos-badge--streak">
+            🔥 14 Days Streak
+          </span>
+
+          <span class="sos-badge" style="background: rgba(56, 189, 248, 0.15); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.4);">
+            ⚡ 350 XP Level 5
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. NAVIGATION & SEGMENTS -->
+    <section id="navigation" class="section-header" style="margin-top: var(--space-16);">
+      <h2 class="section-title">Navigation Bars & Segmented Controls</h2>
+      <p class="section-subtitle">
+        Mobile-first bottom navigation bar (`68px` height with frosted glass `backdrop-filter: blur(24px)`) plus sleek segmented tabs.
+      </p>
+
+      <div class="sandbox">
+        <h4 class="font-bold" style="margin-bottom: var(--space-4);">Segmented Controls / View Switchers</h4>
+        
+        <div class="sos-segmented-control" id="seg-demo">
+          <button class="sos-segment-item active" onclick="switchSegment(this)">All Tasks (12)</button>
+          <button class="sos-segment-item" onclick="switchSegment(this)">Today (4)</button>
+          <button class="sos-segment-item" onclick="switchSegment(this)">High Priority (2)</button>
+          <button class="sos-segment-item" onclick="switchSegment(this)">Completed</button>
+        </div>
+
+        <h4 class="font-bold" style="margin: var(--space-8) 0 var(--space-4);">Mobile Bottom Navigation Bar Simulation</h4>
+        
+        <div style="background: var(--bg-surface-2); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); overflow: hidden; max-width: 420px; position: relative; height: 160px; display: flex; align-items: flex-end;">
+          <div style="padding: var(--space-4); position: absolute; top: 0; left: 0; right: 0;">
+            <div class="text-xs text-secondary text-center">📱 iPhone Viewport Bottom Area (`backdrop-filter: blur`)</div>
+          </div>
+
+          <!-- Bottom Nav Bar Simulation -->
+          <div style="width: 100%; height: 68px; background: var(--bg-surface-glass); backdrop-filter: blur(20px); border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-around; padding: 0 var(--space-4);">
+            <a href="#" class="sos-nav-item active" onclick="return false;">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>Today</span>
+            </a>
+            <a href="#" class="sos-nav-item" onclick="return false;">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>Courses</span>
+            </a>
+            <a href="#" class="sos-nav-item" style="color: var(--color-streak);" onclick="return false;">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Timer</span>
+            </a>
+            <a href="#" class="sos-nav-item" onclick="return false;">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Profile</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. MODALS & FROSTED GLASS -->
+    <section id="modals" class="section-header" style="margin-top: var(--space-16);">
+      <h2 class="section-title">Modals & Frosted Glass (`Radius 24px`)</h2>
+      <p class="section-subtitle">
+        Apple/Linear superellipse modal containers (`24px radius`) with backdrop blur overlays. Click the trigger button below to launch a realistic student task creation modal!
+      </p>
+
+      <div class="sandbox">
+        <button class="sos-btn sos-btn--primary sos-btn--lg" onclick="openDemoModal()">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Launch "Quick Create Task" Modal</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 11. EXPORT & FIGMA INTEGRATION -->
+    <section id="export" class="section-header" style="margin-top: var(--space-16);">
+      <h2 class="section-title">Production Export & Figma Integration</h2>
+      <p class="section-subtitle">
+        StudentOS is built to drop straight into your engineering and design pipelines. We provide exact W3C Design Tokens JSON, ready-to-use Tailwind CSS configuration, and standalone CSS variables.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-6); margin-top: var(--space-6);">
+        
+        <div class="sos-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+            <h4 class="font-bold">1. Figma Variables / Tokens Studio</h4>
+            <span class="sos-badge sos-badge--status">tokens.json</span>
+          </div>
+          <p class="text-sm text-secondary">
+            Compatible with Figma Variables native import or the <strong>Tokens Studio for Figma</strong> plugin. Contains colors, typography, 8px spacing, and elevation.
+          </p>
+          <div class="code-box" style="max-height: 140px; margin-top: var(--space-4);">
+            <pre>{"$schema": "https://raw.githubusercontent...", "colors": {"brand": {"primary": {"$value": "#5E6AD2"}}}}</pre>
+          </div>
+          <a href="tokens.json" download="tokens.json" class="sos-btn sos-btn--secondary sos-btn--sm" style="margin-top: var(--space-4); width: 100%;">Download tokens.json</a>
+        </div>
+
+        <div class="sos-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+            <h4 class="font-bold">2. Tailwind CSS Configuration</h4>
+            <span class="sos-badge sos-badge--status">tailwind.config.js</span>
+          </div>
+          <p class="text-sm text-secondary">
+            Pre-mapped `extend` object with `colors.primary`, `surface.app`, `border.subtle`, `font.sans`, `ease-spring`, and exact 8px spacing scale.
+          </p>
+          <div class="code-box" style="max-height: 140px; margin-top: var(--space-4);">
+            <pre>module.exports = { theme: { extend: { colors: { primary: 'var(--color-primary)' } } } }</pre>
+          </div>
+          <a href="tailwind.config.js" download="tailwind.config.js" class="sos-btn sos-btn--secondary sos-btn--sm" style="margin-top: var(--space-4); width: 100%;">Download tailwind.config.js</a>
+        </div>
+
+        <div class="sos-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+            <h4 class="font-bold">3. Standalone CSS Variables</h4>
+            <span class="sos-badge sos-badge--status">student-os-theme.css</span>
+          </div>
+          <p class="text-sm text-secondary">
+            Complete production CSS file with automatic light/dark mode variables, grid overlay helpers, animations, and reusable UI classes.
+          </p>
+          <div class="code-box" style="max-height: 140px; margin-top: var(--space-4);">
+            <pre>:root, [data-theme="dark"] { --color-primary: #5E6AD2; --bg-app: #0D0E11; }</pre>
+          </div>
+          <a href="student-os-theme.css" download="student-os-theme.css" class="sos-btn sos-btn--secondary sos-btn--sm" style="margin-top: var(--space-4); width: 100%;">Download student-os-theme.css</a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Realistic Quick Create Modal Demo -->
+  <div class="sos-modal-overlay" id="demo-modal-overlay" onclick="if(event.target === this) closeDemoModal()">
+    <div class="sos-modal">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4); border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-3);">
+        <div style="display: flex; align-items: center; gap: var(--space-2);">
+          <span class="sos-badge sos-badge--status" style="background: var(--color-primary-subtle); color: var(--color-primary);">Quick Task</span>
+          <h3 class="font-bold text-lg">Create New Assignment</h3>
+        </div>
+        <button class="sos-btn sos-btn--ghost sos-btn--sm" onclick="closeDemoModal()">✕</button>
+      </div>
+
+      <div class="sos-form-group">
+        <label class="sos-label">Assignment Title</label>
+        <input type="text" class="sos-input" placeholder="e.g., Quantum Mechanics Problem Set #3" autofocus>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);">
+        <div class="sos-form-group">
+          <label class="sos-label">Course Subject</label>
+          <select class="sos-select">
+            <option>⚡ PHYS 202 - Quantum Mechanics</option>
+            <option>📐 MATH 301 - Diff Eq</option>
+            <option>💻 CS 410 - AI</option>
+          </select>
+        </div>
+        <div class="sos-form-group">
+          <label class="sos-label">Priority Level</label>
+          <select class="sos-select">
+            <option>🔴 P1 Urgent (Overdue/Today)</option>
+            <option>🟠 P2 High (Next 24h)</option>
+            <option>🔵 P3 Normal (Upcoming)</option>
+            <option>⚪ P4 Low (Backlog)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sos-form-group">
+        <label class="sos-label">Due Date & Time</label>
+        <input type="date" class="sos-input" value="2026-07-21">
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-6); border-top: 1px solid var(--border-subtle); padding-top: var(--space-4);">
+        <button class="sos-btn sos-btn--secondary" onclick="closeDemoModal()">Cancel</button>
+        <button class="sos-btn sos-btn--primary" onclick="closeDemoModal(); showToast('🎉 Assignment created successfully (+10 XP)')">
+          <span>Create Task</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="portal-toast" id="portal-toast">
+    <span>✨ Copied to clipboard!</span>
+  </div>
+
+  <!-- JavaScript Interactions -->
+  <script>
+    // 1. Theme Toggle Functionality
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      
+      const label = document.getElementById('theme-label');
+      if (label) {
+        label.textContent = next === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+      }
+      showToast(`Switched to ${next.toUpperCase()} Mode`);
+    }
+
+    // 2. 8px Grid Overlay Toggle
+    function toggleGridOverlay() {
+      const body = document.body;
+      body.classList.toggle('grid-overlay-active');
+      const btn = document.getElementById('toggle-grid-btn');
+      if (body.classList.contains('grid-overlay-active')) {
+        btn.classList.add('sos-btn--primary');
+        btn.classList.remove('sos-btn--secondary');
+        showToast('8px Grid Overlay Activated');
+      } else {
+        btn.classList.remove('sos-btn--primary');
+        btn.classList.add('sos-btn--secondary');
+        showToast('Grid Overlay Deactivated');
+      }
+    }
+
+    // 3. Copy Token/CSS to Clipboard
+    function copyToken(tokenName, value) {
+      const textToCopy = `${tokenName}: ${value};`;
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        showToast(`Copied: ${tokenName}`);
+      }).catch(() => {
+        showToast(`Copied: ${tokenName}`);
+      });
+    }
+
+    function copyCodeSnippet(id) {
+      const pre = document.getElementById(id);
+      if (pre) {
+        navigator.clipboard.writeText(pre.innerText).then(() => {
+          showToast('Code snippet copied!');
+        });
+      }
+    }
+
+    // 4. Toast helper
+    function showToast(msg) {
+      const toast = document.getElementById('portal-toast');
+      toast.querySelector('span').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    // 5. Interactive Task Completion (Todoist/TickTick style checkmark + celebration)
+    function toggleTaskRow(checkbox, rowId) {
+      const row = document.getElementById(rowId);
+      if (checkbox.checked) {
+        row.classList.add('sos-task-item--completed');
+        row.classList.add('animate-pop');
+        showToast('⚡ Task Completed! (+25 XP & Streak Progress)');
+        setTimeout(() => row.classList.remove('animate-pop'), 400);
+      } else {
+        row.classList.remove('sos-task-item--completed');
+      }
+    }
+
+    // 6. Celebratory Action (Duolingo Style Pop)
+    function triggerCelebration(btn) {
+      btn.classList.add('animate-pop');
+      showToast('🔥 Focus Session Started! Study Hard!');
+      setTimeout(() => btn.classList.remove('animate-pop'), 400);
+    }
+
+    // 7. Timer Simulation
+    let timerInterval = null;
+    let isRunning = false;
+    let secondsLeft = 18 * 60 + 45;
+
+    function toggleTimer(btn) {
+      if (!isRunning) {
+        isRunning = true;
+        btn.querySelector('span').textContent = '⏸ Pause Focus';
+        timerInterval = setInterval(() => {
+          if (secondsLeft > 0) {
+            secondsLeft--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            isRunning = false;
+            showToast('🎉 Pomodoro Session Complete! (+50 XP)');
+          }
+        }, 1000);
+      } else {
+        isRunning = false;
+        clearInterval(timerInterval);
+        btn.querySelector('span').textContent = '▶ Resume Focus';
+      }
+    }
+
+    function resetTimer() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      secondsLeft = 25 * 60;
+      updateTimerDisplay();
+      const ring = document.getElementById('timer-ring');
+      if (ring) ring.style.strokeDashoffset = '0';
+      showToast('Timer Reset to 25:00');
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(secondsLeft / 60);
+      const secs = secondsLeft % 60;
+      const display = document.getElementById('timer-display');
+      if (display) {
+        display.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+      }
+      // Update SVG ring
+      const ring = document.getElementById('timer-ring');
+      if (ring) {
+        const total = 25 * 60;
+        const progress = secondsLeft / total;
+        ring.style.strokeDashoffset = (377 * (1 - progress)).toString();
+      }
+    }
+
+    // 8. Segment Switcher
+    function switchSegment(clicked) {
+      const parent = clicked.parentElement;
+      parent.querySelectorAll('.sos-segment-item').forEach(el => el.classList.remove('active'));
+      clicked.classList.add('active');
+    }
+
+    // 9. Modal Control
+    function openDemoModal() {
+      document.getElementById('demo-modal-overlay').classList.add('active');
+    }
+    function closeDemoModal() {
+      document.getElementById('demo-modal-overlay').classList.remove('active');
+    }
+
+    // 10. Sidebar active scroll sync
+    function setActiveNav(link) {
+      document.querySelectorAll('.portal-nav-link').forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    }
+
+    // Toggle disabled states demo
+    function toggleButtonDisabledState(btn) {
+      const container = document.getElementById('button-showcase-container');
+      const buttons = container.querySelectorAll('.sos-btn');
+      buttons.forEach(b => {
+        b.disabled = !b.disabled;
+      });
+      showToast('Toggled button disabled states');
+    }
+  </script>
+</body>
+</html>

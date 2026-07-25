@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudentOS — Focus</title>
+<link rel="stylesheet" href="student-os-theme.css">
+<style>
+body{margin:0;background:linear-gradient(160deg,#0D0E11,#16181D);font-family:system-ui,sans-serif;display:flex;justify-content:center;padding:24px;min-height:100vh;}
+.mvp{max-width:390px;width:100%;}
+.hero{background:linear-gradient(135deg,#5E6AD2,#8B5CF6);border-radius:var(--radius-2xl);padding:32px;text-align:center;color:#fff;margin-bottom:24px;box-shadow:var(--shadow-xl);}
+.glass-card{background:var(--bg-surface-glass);backdrop-filter:blur(20px);border:1px solid var(--border-subtle);border-radius:var(--radius-2xl);box-shadow:var(--shadow-glass);padding:24px;margin-bottom:16px;}
+</style>
+</head>
+<body>
+<div class="mvp">
+<header class="hero">
+<h1 style="font-size:var(--text-3xl);font-weight:700;margin:0;">Focus</h1>
+<p style="opacity:0.9;margin-top:8px;">Deep work session</p>
+</header>
+<section class="glass-card">
+<div style="display:flex;gap:8px;justify-content:center;margin-bottom:16px;">
+<span class="sos-badge sos-badge--p3">25/5</span>
+<span class="sos-badge sos-badge--p2">50/10</span>
+<span class="sos-badge sos-badge--p4">Custom</span>
+</div>
+<div style="text-align:center;font-size:var(--text-4xl);font-weight:700;">25:00</div>
+<div style="display:flex;gap:12px;justify-content:center;margin-top:16px;">
+<button class="sos-btn sos-btn--primary">Start</button>
+<button class="sos-btn sos-btn--ghost">Pause</button>
+<button class="sos-btn sos-btn--ghost">Reset</button>
+</div>
+</section>
+<section class="glass-card">
+<h3 style="margin-top:0;">Subject</h3>
+<select class="sos-select"><option>Calculus</option></select>
+</section>
+<section class="glass-card">
+<h3 style="margin-top:0;">Today's Stats</h3>
+<p>4h 30m focused</p>
+</section>
+<nav class="sos-bottom-nav">
+<a href="studentos-tasks.html" class="sos-nav-item">Today</a>
+<a href="studentos-tasks.html" class="sos-nav-item">Focus</a>
+<a href="studentos-profile.html" class="sos-nav-item">Profile</a>
+</nav>
+</div>
+</body>
+</html>
